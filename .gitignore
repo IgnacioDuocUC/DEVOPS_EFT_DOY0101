@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+*.class
+.history/
+audit-report.md
+.env

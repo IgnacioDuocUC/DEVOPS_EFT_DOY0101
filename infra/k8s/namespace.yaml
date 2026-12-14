@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ms-vehiculos
+  labels:
+    app.kubernetes.io/part-of: doy0101-observabilidad
+    istio-injection: enabled

@@ -1,0 +1,129 @@
+services:
+  # ========================================================
+  # Servicio 1: Base de Datos MySQL
+  # ========================================================
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-vehiculos
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-localdev_mysql}
+      MYSQL_DATABASE: vehiculos
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - devops-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-localdev_mysql}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+  # ========================================================
+  # Servicio 2: Microservicio ms-vehiculos (Spring Boot)
+  # ========================================================
+  ms-vehiculos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ms-vehiculos-app
+    restart: unless-stopped
+    ports:
+      - "9004:9004"
+    environment:
+      - DB_URL=jdbc:mysql://mysql-db:3306/vehiculos?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - DB_USERNAME=root
+      - DB_PASSWORD=${DB_PASSWORD:-localdev_mysql}
+      - SERVER_PORT=9004
+      - LOG_FORMAT=ecs
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    networks:
+      - devops-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9004/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 768M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # ========================================================
+  # Servicio 3: Prometheus (Metricas y Alertas)
+  # ========================================================
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: prometheus-vehiculos
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      ms-vehiculos:
+        condition: service_started
+    networks:
+      - devops-net
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+  # ========================================================
+  # Servicio 4: Grafana (Dashboard de Observabilidad)
+  # ========================================================
+  grafana:
+    image: grafana/grafana:11.5.2
+    container_name: grafana-vehiculos
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      prometheus:
+        condition: service_started
+    networks:
+      - devops-net
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+networks:
+  devops-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local

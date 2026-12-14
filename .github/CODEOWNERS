@@ -1,0 +1,7 @@
+# Revisores obligatorios para rutas críticas de CI/CD, seguridad e infraestructura (IE5)
+/.github/workflows/ @IgnacioDuocUC
+/Dockerfile @IgnacioDuocUC
+/docker-compose.yml @IgnacioDuocUC
+/infra/ @IgnacioDuocUC
+/scripts/ @IgnacioDuocUC
+/pom.xml @IgnacioDuocUC
