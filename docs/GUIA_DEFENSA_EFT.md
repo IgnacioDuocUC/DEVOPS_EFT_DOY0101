@@ -1,13 +1,13 @@
 # Guía de Defensa Oral Individual — EFT DOY0101 (80% de la Nota)
 
 **Duración de preguntas:** 6 a 8 minutos frente al docente  
-**Regla clave:** Mostrar el repositorio vivo en GitHub (`https://github.com/IgnacioDuocUC/DEVOPS_EV_02`) y responder con precisión técnica basándote en tus archivos reales.
+**Regla clave:** Mostrar el repositorio vivo en GitHub (`https://github.com/IgnacioDuocUC/DEVOPS_EFT_DOY0101`) y responder con precisión técnica basándote en tus archivos reales.
 
 ---
 
 ## 1. Ruta rápida de pestañas a tener abiertas antes de presentar
 
-1. **Repositorio principal y ramas (`IE1, IE2, IE3`):** `https://github.com/IgnacioDuocUC/DEVOPS_EV_02` (mostrar ramas `main`, `develop`, `feature/*`, `hotfix/*` y los Pull Requests cerrados).
+1. **Repositorio principal y ramas (`IE1, IE2, IE3`):** `https://github.com/IgnacioDuocUC/DEVOPS_EFT_DOY0101` (mostrar ramas `main`, `develop`, `feature/*`, `hotfix/*` y los Pull Requests cerrados).
 2. **Documentación EFT (`IE5, IE1–IE13`):** `docs/EFT_DOCUMENTACION.md`.
 3. **Pipeline CI/CD (`IE4, IE7, IE8, IE9`):** `.github/workflows/ci-cd.yml` + pestaña **Actions** (mostrar una corrida en verde y una detenida por Snyk/Trivy).
 4. **Contenedor y Seguridad (`IE6, IE8`):** `Dockerfile`, `scripts/compliance-audit.sh` y `Settings > Branches` (Branch Protection en `main`).

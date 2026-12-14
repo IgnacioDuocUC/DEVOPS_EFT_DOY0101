@@ -6,7 +6,7 @@ set -euo pipefail
 : "${ECS_SERVICE:?Debe definir ECS_SERVICE}"
 : "${IMAGE_URI:?Debe definir IMAGE_URI}"
 : "${CLOUDWATCH_DASHBOARD_NAME:=doy0101-ms-vehiculos}"
-: "${DB_PASSWORD:=VehiculosEcs2026!}"
+DB_PASSWORD="${DB_PASSWORD:-VehiculosEcs2026!}"
 
 AWS_REGION="$(printf '%s' "$AWS_REGION" | tr -d '\r\n[:space:]')"
 ECS_CLUSTER="$(printf '%s' "$ECS_CLUSTER" | tr -d '\r\n[:space:]')"
@@ -21,6 +21,7 @@ trap 'rm -f "$RENDERED_TASK_DEF"' EXIT
 sed -e "s|<AWS_ACCOUNT_ID>|${AWS_ACCOUNT_ID}|g" \
     -e "s|<IMAGE_URI>|${IMAGE_URI}|g" \
     -e "s|<DB_PASSWORD>|${DB_PASSWORD}|g" \
+    -e "s|<AWS_REGION>|${AWS_REGION}|g" \
     infra/ecs/task-definition.json > "$RENDERED_TASK_DEF"
 
 echo "1. Asegurando grupo de logs /ecs/ms-vehiculos..."

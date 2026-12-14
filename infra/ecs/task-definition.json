@@ -35,7 +35,7 @@
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/ms-vehiculos",
-          "awslogs-region": "us-east-1",
+          "awslogs-region": "<AWS_REGION>",
           "awslogs-stream-prefix": "mysql",
           "awslogs-create-group": "true"
         }
@@ -100,7 +100,7 @@
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/ms-vehiculos",
-          "awslogs-region": "us-east-1",
+          "awslogs-region": "<AWS_REGION>",
           "awslogs-stream-prefix": "ecs",
           "awslogs-create-group": "true"
         }

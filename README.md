@@ -38,6 +38,51 @@ chmod +x scripts/compliance-audit.sh && ./scripts/compliance-audit.sh
 - **Amazon ECS Fargate + CloudWatch**: [`infra/ecs/task-definition.json`](infra/ecs/task-definition.json) y [`infra/ecs/deploy-ecs.sh`](infra/ecs/deploy-ecs.sh)
 - **Kubernetes + Istio Service Mesh**: [`infra/k8s/`](infra/k8s/deployment.yaml) e [`infra/k8s/istio/`](infra/k8s/istio/virtualservice.yaml)
 
+## Despliegue AWS (ECS Fargate) - listo para ejecutar
+
+### Opción A: Automático con GitHub Actions (push a `main`)
+Configura en el repo GitHub (`Settings > Secrets and variables > Actions`):
+
+**Secrets**
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_SESSION_TOKEN` (requerido en AWS Academy/Learner Lab)
+- `DB_PASSWORD` (opcional; si no se define usa el valor por defecto del script)
+- `SONAR_TOKEN` / `SNYK_TOKEN` (para los jobs de calidad/seguridad)
+
+**Variables**
+- `AWS_REGION` (ej: `us-east-1`)
+- `ECR_REPOSITORY` (ej: `ms-vehiculos`)
+- `ECS_CLUSTER` (ej: `doy0101-cluster`)
+- `ECS_SERVICE` (ej: `ms-vehiculos-svc`)
+
+Luego haz push a `main` (o merge por PR). El job `deploy-cloud` construye la imagen, la publica en ECR, despliega en ECS y publica métricas/dashboard en CloudWatch.
+
+### Opción B: Manual desde terminal (AWS CLI)
+Prerequisitos: AWS CLI autenticado, Docker, permisos sobre ECS/ECR/EC2/Logs/CloudWatch.
+
+```bash
+export AWS_REGION=us-east-1
+export ECR_REPOSITORY=ms-vehiculos
+export ECS_CLUSTER=doy0101-cluster
+export ECS_SERVICE=ms-vehiculos-svc
+export DB_PASSWORD='VehiculosEcs2026!'   # cambia este valor
+
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+aws ecr describe-repositories --repository-names "$ECR_REPOSITORY" --region "$AWS_REGION" >/dev/null 2>&1 ||   aws ecr create-repository --repository-name "$ECR_REPOSITORY" --region "$AWS_REGION"
+ECR_REGISTRY="$ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com"
+IMAGE_URI="$ECR_REGISTRY/$ECR_REPOSITORY:manual-$(date +%Y%m%d%H%M%S)"
+aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+docker build -t "$IMAGE_URI" .
+docker push "$IMAGE_URI"
+
+chmod +x infra/ecs/deploy-ecs.sh
+IMAGE_URI="$IMAGE_URI" ./infra/ecs/deploy-ecs.sh
+```
+
+El script crea/asegura: log group, cluster ECS (Container Insights), security group (puerto 9004), task definition, servicio Fargate, espera estabilidad y publica el dashboard CloudWatch. Al final muestra la IP pública (`http://<IP>:9004`).
+
+
 ## Documentación y Defensa
 
 - **Evaluación Final Transversal (EFT):** [`docs/EFT_DOCUMENTACION.md`](docs/EFT_DOCUMENTACION.md)

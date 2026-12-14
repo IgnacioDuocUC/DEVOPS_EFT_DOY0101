@@ -2,7 +2,7 @@
 
 **Microservicio:** `ms-vehiculos` (Java 21 + Spring Boot 4.0.10 + MySQL 8.0)  
 **Autor:** Ignacio Antonio Olmos  
-**Repositorio:** `https://github.com/IgnacioDuocUC/DEVOPS_EV_02`
+**Repositorio:** `https://github.com/IgnacioDuocUC/DEVOPS_EFT_DOY0101`
 
 ---
 
