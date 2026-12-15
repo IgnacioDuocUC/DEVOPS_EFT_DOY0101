@@ -3,10 +3,30 @@
     "command":  "aws logs (target: Logs_20140328.DescribeLogStreams) --region us-east-1  |  body: {\"logGroupName\":\"/ecs/ms-vehiculos\",\"orderBy\":\"LastEventTime\",\"descending\":true,\"limit\":5}",
     "account":  "205239892126",
     "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:54:49Z",
+    "timestampUtc":  "2026-12-15T01:59:06Z",
     "ok":  true,
     "response":  {
                      "logStreams":  [
+                                        {
+                                            "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:ecs/ms-vehiculos/d20e8a57c8634d6da8d7de6a614dfbe5",
+                                            "creationTime":  1797299755267,
+                                            "firstEventTimestamp":  1797299796773,
+                                            "lastEventTimestamp":  1797299796854,
+                                            "lastIngestionTime":  1797299797597,
+                                            "logStreamName":  "ecs/ms-vehiculos/d20e8a57c8634d6da8d7de6a614dfbe5",
+                                            "storedBytes":  0,
+                                            "uploadSequenceToken":  "49039859696729651251962385781744088467283702852815315540"
+                                        },
+                                        {
+                                            "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:mysql/mysql-db/d20e8a57c8634d6da8d7de6a614dfbe5",
+                                            "creationTime":  1797299755247,
+                                            "firstEventTimestamp":  1797299772101,
+                                            "lastEventTimestamp":  1797299774675,
+                                            "lastIngestionTime":  1797299777032,
+                                            "logStreamName":  "mysql/mysql-db/d20e8a57c8634d6da8d7de6a614dfbe5",
+                                            "storedBytes":  0,
+                                            "uploadSequenceToken":  "49039859696729623916388652464949162964157889801489375757"
+                                        },
                                         {
                                             "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:ecs/ms-vehiculos/3385566d05a64aacb6ac60607009c921",
                                             "creationTime":  1797299460810,
@@ -15,7 +35,7 @@
                                             "lastIngestionTime":  1797299505491,
                                             "logStreamName":  "ecs/ms-vehiculos/3385566d05a64aacb6ac60607009c921",
                                             "storedBytes":  0,
-                                            "uploadSequenceToken":  "49039859696729262976489449863422486260259264704496971543"
+                                            "uploadSequenceToken":  "49039859696729262976489449033108119210860131517183451738"
                                         },
                                         {
                                             "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:mysql/mysql-db/3385566d05a64aacb6ac60607009c921",
@@ -25,7 +45,7 @@
                                             "lastIngestionTime":  1797299484934,
                                             "logStreamName":  "mysql/mysql-db/3385566d05a64aacb6ac60607009c921",
                                             "storedBytes":  0,
-                                            "uploadSequenceToken":  "49039859696729235651549540512906887816096439469276049358"
+                                            "uploadSequenceToken":  "49039859696729235651549539682592520363823298015907439249"
                                         },
                                         {
                                             "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:ecs/ms-vehiculos/d44d3a7e066a40dfa8812eebf2701730",
@@ -35,18 +55,9 @@
                                             "lastIngestionTime":  1797297761061,
                                             "logStreamName":  "ecs/ms-vehiculos/d44d3a7e066a40dfa8812eebf2701730",
                                             "storedBytes":  0,
-                                            "uploadSequenceToken":  "49039859696726944231296762782626317822004185520262262569"
-                                        },
-                                        {
-                                            "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:mysql/mysql-db/d44d3a7e066a40dfa8812eebf2701730",
-                                            "creationTime":  1797297687927,
-                                            "firstEventTimestamp":  1797297705526,
-                                            "lastEventTimestamp":  1797297708422,
-                                            "lastIngestionTime":  1797297710446,
-                                            "logStreamName":  "mysql/mysql-db/d44d3a7e066a40dfa8812eebf2701730",
-                                            "storedBytes":  0,
-                                            "uploadSequenceToken":  "49039859696726876952421756129109411080221153098323111776"
+                                            "uploadSequenceToken":  "49039859696726944231296761952311950468017602334627357378"
                                         }
-                                    ]
+                                    ],
+                     "nextToken":  "Kwfr0bfVKkYk4OrYazFRifsF6tt47VCuxYrRmyXKLe0LGzKgp6p7ToXkrL-5Z74jyUFjrW06y0oWMEHNTl_RUCCxZsN9JsYhfmOjxERmrBrKdU_sYkSYYKjJPyxD5nufCJyng5Ak7kAew_d5sdqJqiNIa2-dmG-H7LJJI_qJyngS5lzSHNllHP-UkpKzAN5sog91rG9XEIrZcfameWTejdVDWSplxLCGynxEpxp6jpFVfR7WxGDmWaT4DLhgz3_owJoKyOd31fjinv7ul_7Abp6Mtkwk9agbpbsP8FaAYwTjHkNEl8Ls2v8wiVOyzYwv4L1NPMhyDp7mLGXGyAwEb347IJHZLJfiioDz2l8TkUcFQF9aaT0vWOAPwu966OQp6CDCgyPL_KMYFqHzaOXd461XfcJN2KMAhf5GsXLhlDs"
                  }
 }

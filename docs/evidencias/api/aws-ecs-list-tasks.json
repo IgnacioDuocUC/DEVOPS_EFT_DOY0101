@@ -3,11 +3,11 @@
     "command":  "aws ecs (target: AmazonEC2ContainerServiceV20141113.ListTasks) --region us-east-1  |  body: {\"cluster\":\"doy0101-cluster\",\"desiredStatus\":\"RUNNING\"}",
     "account":  "205239892126",
     "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:54:47Z",
+    "timestampUtc":  "2026-12-15T01:59:05Z",
     "ok":  true,
     "response":  {
                      "taskArns":  [
-                                      "arn:aws:ecs:us-east-1:205239892126:task/doy0101-cluster/3385566d05a64aacb6ac60607009c921"
+                                      "arn:aws:ecs:us-east-1:205239892126:task/doy0101-cluster/d20e8a57c8634d6da8d7de6a614dfbe5"
                                   ]
                  }
 }

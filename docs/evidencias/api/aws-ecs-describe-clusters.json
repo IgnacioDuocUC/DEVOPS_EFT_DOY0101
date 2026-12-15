@@ -3,7 +3,7 @@
     "command":  "aws ecs (target: AmazonEC2ContainerServiceV20141113.DescribeClusters) --region us-east-1  |  body: {\"clusters\":[\"doy0101-cluster\"]}",
     "account":  "205239892126",
     "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:54:47Z",
+    "timestampUtc":  "2026-12-15T01:59:04Z",
     "ok":  true,
     "response":  {
                      "clusters":  [

@@ -3,7 +3,7 @@
     "command":  "aws ecs (target: AmazonEC2ContainerServiceV20141113.DescribeServices) --region us-east-1  |  body: {\"cluster\":\"doy0101-cluster\",\"services\":[\"ms-vehiculos-svc\"]}",
     "account":  "205239892126",
     "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:54:47Z",
+    "timestampUtc":  "2026-12-15T01:59:04Z",
     "ok":  true,
     "response":  {
                      "failures":  [
@@ -17,7 +17,7 @@
                                           "createdBy":  "arn:aws:iam::205239892126:role/voclabs",
                                           "currentServiceRevisions":  [
                                                                           {
-                                                                              "arn":  "arn:aws:ecs:us-east-1:205239892126:service-revision/doy0101-cluster/ms-vehiculos-svc/0732594154113448134",
+                                                                              "arn":  "arn:aws:ecs:us-east-1:205239892126:service-revision/doy0101-cluster/ms-vehiculos-svc/6054341195531364823",
                                                                               "pendingTaskCount":  0,
                                                                               "requestedTaskCount":  1,
                                                                               "runningTaskCount":  1
@@ -43,12 +43,12 @@
                                                                    },
                                           "deployments":  [
                                                               {
-                                                                  "createdAt":  1797299437.242,
+                                                                  "createdAt":  1797299725.258,
                                                                   "desiredCount":  1,
                                                                   "failedLaunchTaskCount":  0,
                                                                   "failedTasks":  0,
                                                                   "healthyTaskCount":  1,
-                                                                  "id":  "ecs-svc/0732594154113448134",
+                                                                  "id":  "ecs-svc/6054341195531364823",
                                                                   "launchType":  "FARGATE",
                                                                   "networkConfiguration":  {
                                                                                                "awsvpcConfiguration":  {
@@ -67,7 +67,7 @@
                                                                   "platformVersion":  "1.4.0",
                                                                   "replacedTaskCount":  0,
                                                                   "rolloutState":  "COMPLETED",
-                                                                  "rolloutStateReason":  "ECS deployment ecs-svc/0732594154113448134 completed.",
+                                                                  "rolloutStateReason":  "ECS deployment ecs-svc/6054341195531364823 completed.",
                                                                   "runningCount":  1,
                                                                   "scale":  {
                                                                                 "unit":  "PERCENT",
@@ -75,15 +75,45 @@
                                                                             },
                                                                   "stabilityStatus":  "STEADY_STATE",
                                                                   "status":  "PRIMARY",
-                                                                  "taskDefinition":  "arn:aws:ecs:us-east-1:205239892126:task-definition/ms-vehiculos:2",
+                                                                  "taskDefinition":  "arn:aws:ecs:us-east-1:205239892126:task-definition/ms-vehiculos:4",
                                                                   "totalFailedTasks":  0,
-                                                                  "updatedAt":  1797299619.593
+                                                                  "updatedAt":  1797299916.929
                                                               }
                                                           ],
                                           "desiredCount":  1,
                                           "enableECSManagedTags":  false,
                                           "enableExecuteCommand":  false,
                                           "events":  [
+                                                         {
+                                                             "createdAt":  1797299916.99,
+                                                             "id":  "9cda139c-44c0-40eb-b58a-d1b02482accb",
+                                                             "message":  "(service ms-vehiculos-svc) has reached a steady state."
+                                                         },
+                                                         {
+                                                             "createdAt":  1797299916.989,
+                                                             "id":  "7e47a836-dce9-436a-9026-44ebf8364c43",
+                                                             "message":  "(service ms-vehiculos-svc) (deployment ecs-svc/6054341195531364823) deployment completed."
+                                                         },
+                                                         {
+                                                             "createdAt":  1797299833.646,
+                                                             "id":  "17ad4b42-0d5e-4e15-8e74-cfbf74c76676",
+                                                             "message":  "(service ms-vehiculos-svc) has stopped 1 running tasks: (task 3385566d05a64aacb6ac60607009c921)."
+                                                         },
+                                                         {
+                                                             "createdAt":  1797299744.05,
+                                                             "id":  "e7b227cf-cd4e-4277-92c9-6604ae5bc055",
+                                                             "message":  "(service ms-vehiculos-svc) has started 1 tasks: (task d20e8a57c8634d6da8d7de6a614dfbe5)."
+                                                         },
+                                                         {
+                                                             "createdAt":  1797299742.061,
+                                                             "id":  "491a1e0f-cb66-495a-b9d8-e0dd025d52ca",
+                                                             "message":  "(service ms-vehiculos-svc) stopped 1 pending tasks."
+                                                         },
+                                                         {
+                                                             "createdAt":  1797299733.85,
+                                                             "id":  "b42ba19d-fa2e-46aa-88ef-4eb40a208e61",
+                                                             "message":  "(service ms-vehiculos-svc) has started 1 tasks: (task aa58b9d41c214b6db6c63d041b3ed621)."
+                                                         },
                                                          {
                                                              "createdAt":  1797299619.653,
                                                              "id":  "b4bd24a0-ca4f-408d-a703-42f2c46471dd",
@@ -159,7 +189,7 @@
 
                                                                 ],
                                           "status":  "ACTIVE",
-                                          "taskDefinition":  "arn:aws:ecs:us-east-1:205239892126:task-definition/ms-vehiculos:2",
+                                          "taskDefinition":  "arn:aws:ecs:us-east-1:205239892126:task-definition/ms-vehiculos:4",
                                           "version":  0
                                       }
                                   ]

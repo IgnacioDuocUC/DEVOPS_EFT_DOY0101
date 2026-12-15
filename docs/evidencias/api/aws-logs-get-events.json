@@ -1,182 +1,176 @@
 ﻿{
     "evidence":  "aws-logs-get-events",
-    "command":  "aws logs (target: Logs_20140328.GetLogEvents) --region us-east-1  |  body: {\"logGroupName\":\"/ecs/ms-vehiculos\",\"logStreamName\":\"ecs/ms-vehiculos/3385566d05a64aacb6ac60607009c921\",\"limit\":40,\"startFromHead\":false}",
+    "command":  "aws logs (target: Logs_20140328.GetLogEvents) --region us-east-1  |  body: {\"logGroupName\":\"/ecs/ms-vehiculos\",\"logStreamName\":\"ecs/ms-vehiculos/d20e8a57c8634d6da8d7de6a614dfbe5\",\"limit\":40,\"startFromHead\":false}",
     "account":  "205239892126",
     "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:54:50Z",
+    "timestampUtc":  "2026-12-15T01:59:07Z",
     "ok":  true,
     "response":  {
                      "events":  [
                                     {
-                                        "eventId":  "40081118300317510772200571805096762304855791059041320960",
-                                        "ingestionTime":  1797299505491,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:44.663053375Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"cl.matiivilla.vehiculos.BibliotecaVehiculosApplication\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Starting BibliotecaVehiculosApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by appuser in /app)\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299504725
+                                        "eventId":  "40081124813205544512671999397454676603366125106967085056",
+                                        "ingestionTime":  1797299797597,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:36.752413807Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"cl.matiivilla.vehiculos.BibliotecaVehiculosApplication\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Starting BibliotecaVehiculosApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by appuser in /app)\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299796773
                                     },
                                     {
-                                        "eventId":  "40081118300495916733788816790229048051036977951089164289",
-                                        "ingestionTime":  1797299505491,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:44.729891889Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"cl.matiivilla.vehiculos.BibliotecaVehiculosApplication\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"No active profile set, falling back to 1 default profile: \\\"default\\\"\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299504733
+                                        "eventId":  "40081124815011904873752979871919069783450642388951498753",
+                                        "ingestionTime":  1797299797597,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:36.839726382Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"cl.matiivilla.vehiculos.BibliotecaVehiculosApplication\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"No active profile set, falling back to 1 default profile: \\\"default\\\"\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299796854
                                     },
                                     {
-                                        "eventId":  "40081118428212284485773695533841602917398501988420878336",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:50.458726990Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.data.repository.config.RepositoryConfigurationDelegate\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Bootstrapping Spring Data JPA repositories in DEFAULT mode.\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299510460
+                                        "eventId":  "40081124937398394523289039678641587676177305668411850752",
+                                        "ingestionTime":  1797299802539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:42.335426612Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.data.repository.config.RepositoryConfigurationDelegate\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Bootstrapping Spring Data JPA repositories in DEFAULT mode.\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299802342
                                     },
                                     {
-                                        "eventId":  "40081118432226418621509207699318032206475207059497353217",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:50.639929648Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.data.repository.config.RepositoryConfigurationDelegate\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Finished Spring Data repository scanning in 111 ms. Found 1 JPA repository interface.\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299510640
+                                        "eventId":  "40081124943843309885664389772590534007193926191611117568",
+                                        "ingestionTime":  1797299807539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:42.629645645Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.data.repository.config.RepositoryConfigurationDelegate\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Finished Spring Data repository scanning in 199 ms. Found 1 JPA repository interface.\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299802631
                                     },
                                     {
-                                        "eventId":  "40081118485703605607585641992720684624285977950838390786",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:53.037567475Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.tomcat.TomcatWebServer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Tomcat initialized with port 9004 (http)\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299513038
+                                        "eventId":  "40081124999795879588777723234703651153268665210115981313",
+                                        "ingestionTime":  1797299807539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:45.139341939Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.tomcat.TomcatWebServer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Tomcat initialized with port 9004 (http)\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299805140
                                     },
                                     {
-                                        "eventId":  "40081118487443063733071030597760470649552550148304863235",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:53.115258316Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.apache.catalina.core.StandardService\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Starting service [Tomcat]\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299513116
+                                        "eventId":  "40081125000442601199535111305808186983175467693789413378",
+                                        "ingestionTime":  1797299807539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:45.166881095Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.apache.catalina.core.StandardService\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Starting service [Tomcat]\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299805169
                                     },
                                     {
-                                        "eventId":  "40081118487487665223468091844043542086097846871316824068",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:53.116785933Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.apache.catalina.core.StandardEngine\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Starting Servlet engine: [Apache Tomcat/11.0.27]\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299513118
+                                        "eventId":  "40081125000554104925527764421515865574538709501319315459",
+                                        "ingestionTime":  1797299807539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:45.169451980Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.apache.catalina.core.StandardEngine\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Starting Servlet engine: [Apache Tomcat/11.0.27]\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299805174
                                     },
                                     {
-                                        "eventId":  "40081118489829243469313807273904792504725924829444767749",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:53.215355519Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.web.context.servlet.WebApplicationContextInitializer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Root WebApplicationContext: initialization completed in 8102 ms\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299513223
+                                        "eventId":  "40081125002806480190579357358810973120076194013423337476",
+                                        "ingestionTime":  1797299807539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:45.270868843Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.web.context.servlet.WebApplicationContextInitializer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Root WebApplicationContext: initialization completed in 8111 ms\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299805275
                                     },
                                     {
-                                        "eventId":  "40081118516746242923940269405738404459812497167163129862",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:54.429921555Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.jpa\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH008540: Processing PersistenceUnitInfo [name: default]\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299514430
+                                        "eventId":  "40081125031083825102316187502278263889794316403006504965",
+                                        "ingestionTime":  1797299807539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:46.543014104Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.jpa\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH008540: Processing PersistenceUnitInfo [name: default]\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299806543
                                     },
                                     {
-                                        "eventId":  "40081118521674707612815537120017798198067785059984801799",
-                                        "ingestionTime":  1797299515448,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:54.650236934Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.core\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH000001: Hibernate ORM core version 7.2.25.Final\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299514651
+                                        "eventId":  "40081125036324500223970883940539157683866681356911902726",
+                                        "ingestionTime":  1797299807539,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:46.777588550Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.core\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH000001: Hibernate ORM core version 7.2.25.Final\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299806778
                                     },
                                     {
-                                        "eventId":  "40081118561860650460567720027083255665535323435629674496",
-                                        "ingestionTime":  1797299520426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:56.451938301Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"No LoadTimeWeaver setup: ignoring JPA class transformer\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299516453
+                                        "eventId":  "40081125078004593000024618598117183360220845289215164416",
+                                        "ingestionTime":  1797299812542,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:48.646935505Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"No LoadTimeWeaver setup: ignoring JPA class transformer\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299808647
                                     },
                                     {
-                                        "eventId":  "40081118565473371182729680976012042025704357999598501889",
-                                        "ingestionTime":  1797299520426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:56.614750033Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"com.zaxxer.hikari.HikariDataSource\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HikariPool-1 - Starting...\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299516615
+                                        "eventId":  "40081125080256968265076211535412290905758329801319186433",
+                                        "ingestionTime":  1797299812542,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:48.747406335Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"com.zaxxer.hikari.HikariDataSource\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HikariPool-1 - Starting...\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299808748
                                     },
                                     {
-                                        "eventId":  "40081118579589742893399565424604151692290770832884105218",
-                                        "ingestionTime":  1797299520426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:57.247777558Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"com.zaxxer.hikari.pool.HikariPool\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1b9c716f\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299517248
+                                        "eventId":  "40081125093838122090981361028607543333801181958461259778",
+                                        "ingestionTime":  1797299812542,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:49.356908549Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"com.zaxxer.hikari.pool.HikariPool\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@73e93c3a\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299809357
                                     },
                                     {
-                                        "eventId":  "40081118579656645128995157294028758847108715917402046467",
-                                        "ingestionTime":  1797299520426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:57.251188224Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"com.zaxxer.hikari.HikariDataSource\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HikariPool-1 - Start completed.\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299517251
+                                        "eventId":  "40081125093927325071775483521173686206891775404485181443",
+                                        "ingestionTime":  1797299812542,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:49.360422404Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"com.zaxxer.hikari.HikariDataSource\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HikariPool-1 - Start completed.\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299809361
                                     },
                                     {
-                                        "eventId":  "40081118586502973904944058598480224356811762899738034180",
-                                        "ingestionTime":  1797299520426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:51:57.554052675Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.connections.pooling\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH10001005: Database info:\\n\\tDatabase JDBC URL [jdbc:mysql://127.0.0.1:3306/vehiculos?useSSL=false\u0026serverTimezone=UTC\u0026allowPublicKeyRetrieval=true]\\n\\tDatabase driver: MySQL Connector/J\\n\\tDatabase dialect: MySQLDialect\\n\\tDatabase version: 8.0.46\\n\\tDefault catalog/schema: vehiculos/undefined\\n\\tAutocommit mode: undefined/unknown\\n\\tIsolation level: REPEATABLE_READ [default REPEATABLE_READ]\\n\\tJDBC fetch size: none\\n\\tPool: DataSourceConnectionProvider\\n\\tMinimum pool size: undefined/unknown\\n\\tMaximum pool size: undefined/unknown\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299517558
+                                        "eventId":  "40081125102290104521224467199249580559134910969227837444",
+                                        "ingestionTime":  1797299812542,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:49.734895787Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.connections.pooling\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH10001005: Database info:\\n\\tDatabase JDBC URL [jdbc:mysql://127.0.0.1:3306/vehiculos?useSSL=false\u0026serverTimezone=UTC\u0026allowPublicKeyRetrieval=true]\\n\\tDatabase driver: MySQL Connector/J\\n\\tDatabase dialect: MySQLDialect\\n\\tDatabase version: 8.0.46\\n\\tDefault catalog/schema: vehiculos/undefined\\n\\tAutocommit mode: undefined/unknown\\n\\tIsolation level: REPEATABLE_READ [default REPEATABLE_READ]\\n\\tJDBC fetch size: none\\n\\tPool: DataSourceConnectionProvider\\n\\tMinimum pool size: undefined/unknown\\n\\tMaximum pool size: undefined/unknown\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299809736
                                     },
                                     {
-                                        "eventId":  "40081118655835990727175765951559425879684375883851235328",
-                                        "ingestionTime":  1797299525426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:00.666782279Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.core\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH000489: No JTA platform available (set \u0027hibernate.transaction.jta.platform\u0027 to enable JTA platform integration)\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299520667
+                                        "eventId":  "40081125171890730285838542030025247952097178282987618304",
+                                        "ingestionTime":  1797299817540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:52.856414332Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.hibernate.orm.core\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"HHH000489: No JTA platform available (set \u0027hibernate.transaction.jta.platform\u0027 to enable JTA platform integration)\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299812857
                                     },
                                     {
-                                        "eventId":  "40081118662214003853955524170038641305661807274561634305",
-                                        "ingestionTime":  1797299525426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:00.952557416Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Initialized JPA EntityManagerFactory for persistence unit \u0027default\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299520953
+                                        "eventId":  "40081125176997600936302054729436927436533653067857133569",
+                                        "ingestionTime":  1797299817540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:53.084422045Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Initialized JPA EntityManagerFactory for persistence unit \u0027default\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299813086
                                     },
                                     {
-                                        "eventId":  "40081118670197670635029487254708428447269920693702623234",
-                                        "ingestionTime":  1797299525426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:01.271453412Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.data.jpa.repository.query.QueryEnhancerFactories\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Hibernate is in classpath; If applicable, HQL parser will be used.\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299521311
+                                        "eventId":  "40081125185159673678964262799239000324322953379045965826",
+                                        "ingestionTime":  1797299817540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:53.449171347Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.data.jpa.repository.query.QueryEnhancerFactories\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Hibernate is in classpath; If applicable, HQL parser will be used.\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299813452
                                     },
                                     {
-                                        "eventId":  "40081118711008034348340527603718792886216422249646784515",
-                                        "ingestionTime":  1797299525426,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:03.140363310Z\",\"log\":{\"level\":\"WARN\",\"logger\":\"org.springframework.boot.jpa.autoconfigure.JpaBaseConfiguration$JpaWebConfiguration\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299523141
+                                        "eventId":  "40081125209355982219369988907805254650146425613034717187",
+                                        "ingestionTime":  1797299817540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:54.536079570Z\",\"log\":{\"level\":\"WARN\",\"logger\":\"org.springframework.boot.jpa.autoconfigure.JpaBaseConfiguration$JpaWebConfiguration\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299814537
                                     },
                                     {
-                                        "eventId":  "40081118773628526865814517391196636241662648765978509312",
-                                        "ingestionTime":  1797299530427,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:05.948681996Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Exposing 4 endpoints beneath base path \u0027/actuator\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299525949
+                                        "eventId":  "40081125261517425238733116435857299689870943175522910212",
+                                        "ingestionTime":  1797299817540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:56.875414276Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Exposing 4 endpoints beneath base path \u0027/actuator\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299816876
                                     },
                                     {
-                                        "eventId":  "40081118780229547444579581841091208850366563771748712449",
-                                        "ingestionTime":  1797299530427,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:06.244758852Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.tomcat.TomcatWebServer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Tomcat started on port 9004 (http) with context path \u0027/\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299526245
+                                        "eventId":  "40081125267449423461542262191505800750395407336113700869",
+                                        "ingestionTime":  1797299817540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:57.141793239Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.boot.tomcat.TomcatWebServer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Tomcat started on port 9004 (http) with context path \u0027/\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299817142
                                     },
                                     {
-                                        "eventId":  "40081118780943171290932561781620351835091311339940085762",
-                                        "ingestionTime":  1797299530427,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:06.277350704Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"cl.matiivilla.vehiculos.BibliotecaVehiculosApplication\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Started BibliotecaVehiculosApplication in 23.753 seconds (process running for 25.754)\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299526277
+                                        "eventId":  "40081125269501092019807079520527086831479056594663899142",
+                                        "ingestionTime":  1797299817540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:57.231276862Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"cl.matiivilla.vehiculos.BibliotecaVehiculosApplication\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Started BibliotecaVehiculosApplication in 22.698 seconds (process running for 24.6)\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299817234
                                     },
                                     {
-                                        "eventId":  "40081118786406853864572564451296602811890159908905287683",
-                                        "ingestionTime":  1797299530427,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:06.522339327Z\",\"log\":{\"level\":\"WARN\",\"logger\":\"org.springdoc.core.events.SpringDocAppInitializer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property \u0027springdoc.api-docs.enabled=false\u0027\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299526522
+                                        "eventId":  "40081125276748834209329532047580502545960076387845537792",
+                                        "ingestionTime":  1797299822548,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:57.556750747Z\",\"log\":{\"level\":\"WARN\",\"logger\":\"org.springdoc.core.events.SpringDocAppInitializer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property \u0027springdoc.api-docs.enabled=false\u0027\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299817559
                                     },
                                     {
-                                        "eventId":  "40081118786429154609771095074438138530162808270411268100",
-                                        "ingestionTime":  1797299530427,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:06.522888829Z\",\"log\":{\"level\":\"WARN\",\"logger\":\"org.springdoc.core.events.SpringDocAppInitializer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property \u0027springdoc.swagger-ui.enabled=false\u0027\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299526523
+                                        "eventId":  "40081125276771134954528062670722038264232724749351518209",
+                                        "ingestionTime":  1797299822548,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:56:57.559694463Z\",\"log\":{\"level\":\"WARN\",\"logger\":\"org.springdoc.core.events.SpringDocAppInitializer\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"main\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property \u0027springdoc.swagger-ui.enabled=false\u0027\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299817560
                                     },
                                     {
-                                        "eventId":  "40081118884351726776519061294967662135024338613853683712",
-                                        "ingestionTime":  1797299535428,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:10.913751636Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"http-nio-9004-exec-1\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Initializing Spring DispatcherServlet \u0027dispatcherServlet\u0027\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299530914
+                                        "eventId":  "40081125399447534291645020578344530136697243902763401216",
+                                        "ingestionTime":  1797299827540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:57:03.060988581Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/]\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"http-nio-9004-exec-1\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Initializing Spring DispatcherServlet \u0027dispatcherServlet\u0027\",\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299823061
                                     },
                                     {
-                                        "eventId":  "40081118884351726776519061294967662135024338613853683713",
-                                        "ingestionTime":  1797299535428,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:10.914398009Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.web.servlet.DispatcherServlet\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"http-nio-9004-exec-1\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Initializing Servlet \u0027dispatcherServlet\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299530914
+                                        "eventId":  "40081125399492135782042081824627601573242540625775362049",
+                                        "ingestionTime":  1797299827540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:57:03.062743219Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.web.servlet.DispatcherServlet\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"http-nio-9004-exec-1\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Initializing Servlet \u0027dispatcherServlet\u0027\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299823063
                                     },
                                     {
-                                        "eventId":  "40081118884440929757313183787533805008114932059877605378",
-                                        "ingestionTime":  1797299535428,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:52:10.917923895Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.web.servlet.DispatcherServlet\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"http-nio-9004-exec-1\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Completed initialization in 3 ms\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299530918
-                                    },
-                                    {
-                                        "eventId":  "40081121538608721050832358362752071570376525086366826496",
-                                        "ingestionTime":  1797299650457,
-                                        "message":  "{\"@timestamp\":\"2026-12-15T01:54:09.933493197Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springdoc.api.AbstractOpenApiResource\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"http-nio-9004-exec-8\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Init duration for springdoc-openapi is: 757 ms\",\"ecs\":{\"version\":\"8.11\"}}",
-                                        "timestamp":  1797299649935
+                                        "eventId":  "40081125399559038017637673694052208728060485710293303298",
+                                        "ingestionTime":  1797299827540,
+                                        "message":  "{\"@timestamp\":\"2026-12-15T01:57:03.066027519Z\",\"log\":{\"level\":\"INFO\",\"logger\":\"org.springframework.web.servlet.DispatcherServlet\"},\"process\":{\"pid\":1,\"thread\":{\"name\":\"http-nio-9004-exec-1\"}},\"service\":{\"name\":\"ms-vehiculos\",\"version\":\"0.0.1-SNAPSHOT\"},\"message\":\"Completed initialization in 2 ms\",\"tags\":[\"COMMONS-LOGGING\"],\"ecs\":{\"version\":\"8.11\"}}",
+                                        "timestamp":  1797299823066
                                     }
                                 ],
-                     "nextBackwardToken":  "b/40081118300317510772200571805096762304855791059041320960/s",
-                     "nextForwardToken":  "f/40081121538608721050832358362752071570376525086366826496/s"
+                     "nextBackwardToken":  "b/40081124813205544512671999397454676603366125106967085056/s",
+                     "nextForwardToken":  "f/40081125399559038017637673694052208728060485710293303298/s"
                  }
 }

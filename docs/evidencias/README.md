@@ -2,10 +2,10 @@
 
 Capturas tomadas automáticamente con **Playwright (Chromium)** el **2026-12-15** contra el servicio desplegado en **Amazon ECS Fargate** y contra las APIs reales de AWS.
 
-- **Servicio en vivo:** http://13.221.127.236:9004
+- **Servicio en vivo:** http://3.95.235.56:9004
 - **Repo:** https://github.com/IgnacioDuocUC/DEVOPS_EFT_DOY0101
 - **Pipeline completo en verde:** https://github.com/IgnacioDuocUC/DEVOPS_EFT_DOY0101/actions/runs/49437898084
-- **Cluster / Servicio:** `doy0101-cluster` / `ms-vehiculos-svc` (región `us-east-1`, Fargate, task definition `ms-vehiculos:2`)
+- **Cluster / Servicio:** `doy0101-cluster` / `ms-vehiculos-svc` (región `us-east-1`, Fargate, task definition `ms-vehiculos:4`)
 - **Cuenta AWS:** `205239892126` (AWS Academy Learner Lab)
 - **Rol usado:** `arn:aws:sts::205239892126:assumed-role/voclabs/user5009632=Ignacio_Olmos`
 
@@ -14,7 +14,7 @@ Capturas tomadas automáticamente con **Playwright (Chromium)** el **2026-12-15*
 | Archivo | Qué evidencia | IE asociado |
 |---|---|---|
 | `app-api-root.png` | API respondiendo en la IP pública (`{"mensaje":"Api-vehiculos, Version 1.0"}`) | IE10 / IE12 |
-| `app-swagger.png` | Swagger UI con los endpoints CRUD de vehículos, apuntando al host público `13.221.127.236:9004` | IE10 |
+| `app-swagger.png` | Swagger UI con los endpoints CRUD de vehículos, apuntando al host público `3.95.235.56:9004` | IE10 |
 | `app-health.png` | `/actuator/health` con `status: UP` (db MySQL, diskSpace, ping, readiness) | IE11 / IE12 |
 | `app-prometheus.png` | `/actuator/prometheus` con métricas JVM, executor y pool HikariCP | IE11 / IE12 |
 
@@ -41,7 +41,7 @@ Las acciones que usa el **despliegue real** sí están permitidas, por lo que la
 | `api-png/evid-ecs-task.png` | Tarea Fargate **RUNNING / HEALTHY**, CPU/memoria, ENI e IP privada, contenedores | IE12 |
 | `api-png/evid-ecr-imagenes.png` | Imágenes Docker publicadas por el pipeline (tag = SHA del commit) | IE12 |
 | `api-png/evid-cloudwatch-logs.png` | 29 eventos reales del log group `/ecs/ms-vehiculos` (arranque de Spring Boot, Hikari, Tomcat) | IE1 / IE12 |
-| `api-png/evid-cloudwatch-metricas.png` | Métrica `DOY0101/CICD · DeploymentDurationSeconds` publicada por el workflow (139 s y 230 s de los dos despliegues) | IE3 / IE12 |
+| `api-png/evid-cloudwatch-metricas.png` | Métrica `DOY0101/CICD · DeploymentDurationSeconds` publicada por el workflow (139 s, 230 s y 247 s de los despliegues) | IE3 / IE12 |
 
 ## 4. Sobre las imágenes heredadas (`ie1-*` … `ie8-*`)
 

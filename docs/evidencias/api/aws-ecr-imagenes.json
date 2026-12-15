@@ -3,7 +3,7 @@
     "command":  "aws ecr (target: AmazonEC2ContainerRegistry_V20150921.DescribeImages) --region us-east-1  |  body: {\"repositoryName\":\"ms-vehiculos\",\"maxResults\":10}",
     "account":  "205239892126",
     "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:54:51Z",
+    "timestampUtc":  "2026-12-15T01:59:08Z",
     "ok":  true,
     "response":  {
                      "imageDetails":  [
@@ -41,10 +41,41 @@
                                           },
                                           {
                                               "artifactMediaType":  "application/vnd.oci.image.config.v1+json",
+                                              "imageDigest":  "sha256:85f7882a23f55133783c1dda834e51d6cfcb95cd377d3480f5d2d7f40391c069",
+                                              "imageManifestMediaType":  "application/vnd.oci.image.manifest.v1+json",
+                                              "imagePushedAt":  1797299714.903,
+                                              "imageSizeInBytes":  204816186,
+                                              "imageStatus":  "ACTIVE",
+                                              "lastRecordedPullTime":  1797299755.307,
+                                              "registryId":  "205239892126",
+                                              "repositoryName":  "ms-vehiculos"
+                                          },
+                                          {
+                                              "artifactMediaType":  "application/vnd.oci.image.config.v1+json",
                                               "imageDigest":  "sha256:4d18e8fd9ae2b6367ea921b2a3afd9475301dd5c41d99153a9df9fb67b6e04b5",
                                               "imageManifestMediaType":  "application/vnd.oci.image.manifest.v1+json",
                                               "imagePushedAt":  1797297649.928,
                                               "imageSizeInBytes":  1644,
+                                              "imageStatus":  "ACTIVE",
+                                              "registryId":  "205239892126",
+                                              "repositoryName":  "ms-vehiculos"
+                                          },
+                                          {
+                                              "artifactMediaType":  "application/vnd.oci.image.config.v1+json",
+                                              "imageDigest":  "sha256:7c23ed0432c472db7e4efe3085d584d166f015cc19c440324f02ebff1b463ed0",
+                                              "imageManifestMediaType":  "application/vnd.oci.image.manifest.v1+json",
+                                              "imagePushedAt":  1797299712.101,
+                                              "imageSizeInBytes":  1644,
+                                              "imageStatus":  "ACTIVE",
+                                              "registryId":  "205239892126",
+                                              "repositoryName":  "ms-vehiculos"
+                                          },
+                                          {
+                                              "artifactMediaType":  "application/vnd.oci.image.config.v1+json",
+                                              "imageDigest":  "sha256:5ae8ee3b1d27962be6315d949739bd0e8624745d8dfdb064a8582821029523e0",
+                                              "imageManifestMediaType":  "application/vnd.oci.image.manifest.v1+json",
+                                              "imagePushedAt":  1797299712.104,
+                                              "imageSizeInBytes":  204816146,
                                               "imageStatus":  "ACTIVE",
                                               "registryId":  "205239892126",
                                               "repositoryName":  "ms-vehiculos"
@@ -61,6 +92,16 @@
                                           },
                                           {
                                               "artifactMediaType":  "application/vnd.oci.image.config.v1+json",
+                                              "imageDigest":  "sha256:b5cda4001bccb0d43326adfec8badd74fdd04bae27792a8a975d4b44ee905b6e",
+                                              "imageManifestMediaType":  "application/vnd.oci.image.manifest.v1+json",
+                                              "imagePushedAt":  1797299714.903,
+                                              "imageSizeInBytes":  1644,
+                                              "imageStatus":  "ACTIVE",
+                                              "registryId":  "205239892126",
+                                              "repositoryName":  "ms-vehiculos"
+                                          },
+                                          {
+                                              "artifactMediaType":  "application/vnd.oci.image.config.v1+json",
                                               "imageDigest":  "sha256:d28e91976b5a426c6ac51be5cc53c33517d93fe20d0348fee5efb52a799d8d1a",
                                               "imageManifestMediaType":  "application/vnd.oci.image.manifest.v1+json",
                                               "imagePushedAt":  1797297948.351,
@@ -68,43 +109,8 @@
                                               "imageStatus":  "ACTIVE",
                                               "registryId":  "205239892126",
                                               "repositoryName":  "ms-vehiculos"
-                                          },
-                                          {
-                                              "imageDigest":  "sha256:2aeeafe2c054856d7b137f5e2ab54721ed04d6ff6ba872b56251c404b9d1abfd",
-                                              "imageManifestMediaType":  "application/vnd.oci.image.index.v1+json",
-                                              "imagePushedAt":  1797297948.599,
-                                              "imageSizeInBytes":  204816142,
-                                              "imageStatus":  "ACTIVE",
-                                              "lastRecordedPullTime":  1797299427.194,
-                                              "registryId":  "205239892126",
-                                              "repositoryName":  "ms-vehiculos"
-                                          },
-                                          {
-                                              "imageDigest":  "sha256:413a3288c52c485310f713248f9fa9a29751ad16d3964c7c0fb1ed66a3140ad8",
-                                              "imageManifestMediaType":  "application/vnd.oci.image.index.v1+json",
-                                              "imagePushedAt":  1797297650.183,
-                                              "imageSizeInBytes":  204816165,
-                                              "imageStatus":  "ACTIVE",
-                                              "imageTags":  [
-                                                                "0df5857488a6bfc3e2b3a6a6409a0449d5b9ae54"
-                                                            ],
-                                              "lastRecordedPullTime":  1797297687.968,
-                                              "registryId":  "205239892126",
-                                              "repositoryName":  "ms-vehiculos"
-                                          },
-                                          {
-                                              "imageDigest":  "sha256:3c9c3df085526b59a875a07fa9e2180ea4d3a37b9ab471518eb2b3d93b41edf0",
-                                              "imageManifestMediaType":  "application/vnd.oci.image.index.v1+json",
-                                              "imagePushedAt":  1797299427.241,
-                                              "imageSizeInBytes":  204816150,
-                                              "imageStatus":  "ACTIVE",
-                                              "imageTags":  [
-                                                                "69b49582000ac91a7bf88a7f83e1bd86613963fd"
-                                                            ],
-                                              "lastRecordedPullTime":  1797299460.845,
-                                              "registryId":  "205239892126",
-                                              "repositoryName":  "ms-vehiculos"
                                           }
-                                      ]
+                                      ],
+                     "nextToken":  "ukD72mdD/mC8b5xV3susmJzzaTgp3hKwR9nRUW1yZZ7unuEJJibFuB+aXd0GuREB7iLyZYOREVPw8zUCXeLiDnBah+xBLihiPvWVujzo4ViOoldEmVa6n9tG88nfx8J3fE3JrFMDvhmiVvZOoDFJobei1aCT/T1En/dPPy9FfYTsB0UATZtB1A1+owFJARGkjobqHyUmSyGTYFed1xmiwqhEgj2uzza8F9mITKJnUDzMWvVBexdO0KFT+oYw3YeGz9RZhzb7NY+Kq7Dg5ihPRAdzDZcW8kXOFTclCAioEv91/tOpWg2eWU8qXhBnCJWmHux4I2AmarEAW+l+y10PZTvbgWFpgKhnLPtEcxiKZAfbioNLy3R5jOon7X61YbIG+cLWphYQWCLGp+Fw3yFvWA=="
                  }
 }
