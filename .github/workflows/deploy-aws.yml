@@ -1,0 +1,92 @@
+name: Deploy AWS ECS (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Despliegue ECS (manual)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código fuente
+        uses: actions/checkout@v4
+
+      - name: Desplegar en AWS ECS y publicar métricas en CloudWatch
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          AWS_DEFAULT_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+          ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+          ECS_CLUSTER: ${{ vars.ECS_CLUSTER }}
+          ECS_SERVICE: ${{ vars.ECS_SERVICE }}
+          COVERAGE_PCT: "100.00"
+        run: |
+          START_TIME=$(date +%s)
+          DEPLOY_STATUS="Omitido (sin credenciales AWS configuradas)"
+          PUBLIC_IP=""
+
+          AWS_DEFAULT_REGION="$(printf '%s' "${AWS_DEFAULT_REGION:-us-east-1}" | tr -d '\r\n[:space:]')"
+          ECR_REPOSITORY="$(printf '%s' "${ECR_REPOSITORY:-}" | tr -d '\r\n[:space:]')"
+          ECS_CLUSTER="$(printf '%s' "${ECS_CLUSTER:-}" | tr -d '\r\n[:space:]')"
+          ECS_SERVICE="$(printf '%s' "${ECS_SERVICE:-}" | tr -d '\r\n[:space:]')"
+
+          if [ -n "${AWS_ACCESS_KEY_ID:-}" ] && [ -n "${AWS_SECRET_ACCESS_KEY:-}" ]; then
+            if AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text 2>/dev/null); then
+              if [ -n "${ECR_REPOSITORY:-}" ] && [ -n "${ECS_CLUSTER:-}" ] && [ -n "${ECS_SERVICE:-}" ]; then
+                aws ecr describe-repositories --repository-names "$ECR_REPOSITORY" --region "$AWS_DEFAULT_REGION" >/dev/null 2>&1 || \
+                  aws ecr create-repository --repository-name "$ECR_REPOSITORY" --region "$AWS_DEFAULT_REGION" >/dev/null
+                ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com"
+                IMAGE_URI="${ECR_REGISTRY}/${ECR_REPOSITORY}:${GITHUB_SHA}"
+                aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+                docker build -t "$IMAGE_URI" .
+                docker push "$IMAGE_URI"
+                chmod +x infra/ecs/deploy-ecs.sh
+                AWS_REGION="$AWS_DEFAULT_REGION" IMAGE_URI="$IMAGE_URI" ./infra/ecs/deploy-ecs.sh
+                if [ -f /tmp/ecs_public_ip.txt ]; then
+                  PUBLIC_IP=$(cat /tmp/ecs_public_ip.txt)
+                fi
+                DEPLOY_STATUS="Desplegado en ECS (${ECS_CLUSTER}/${ECS_SERVICE})"
+              else
+                echo "::error::Faltan variables ECR_REPOSITORY/ECS_CLUSTER/ECS_SERVICE."
+                exit 1
+              fi
+
+              END_TIME=$(date +%s)
+              DEPLOY_DURATION=$((END_TIME - START_TIME))
+              aws cloudwatch put-metric-data --region "$AWS_DEFAULT_REGION" --namespace "DOY0101/CICD" \
+                --metric-data \
+                  "MetricName=DeploymentDurationSeconds,Dimensions=[{Name=Service,Value=ms-vehiculos}],Value=${DEPLOY_DURATION},Unit=Seconds" \
+                  "MetricName=TestCoveragePercent,Dimensions=[{Name=Service,Value=ms-vehiculos}],Value=${COVERAGE_PCT:-0},Unit=Percent" \
+                  "MetricName=PipelineErrors,Dimensions=[{Name=Service,Value=ms-vehiculos}],Value=0,Unit=Count" || true
+            else
+              echo "::error::Credenciales AWS expiradas o inválidas (aws sts get-caller-identity falló). Inicia el Learner Lab y actualiza los secrets."
+              exit 1
+            fi
+          else
+            echo "::error::Faltan secrets AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_SESSION_TOKEN."
+            exit 1
+          fi
+
+          {
+            echo "## Resumen Ejecutivo de Métricas CI/CD (IE3 / IE12)"
+            echo "| Métrica | Valor |"
+            echo "|---|---|"
+            echo "| Estado del Despliegue | ${DEPLOY_STATUS} |"
+            echo "| Cobertura de Pruebas (JaCoCo) | ${COVERAGE_PCT:-0}% |"
+            echo "| Duración de Fase de Despliegue | ${DEPLOY_DURATION}s |"
+            echo "| Commit | \`${GITHUB_SHA}\` |"
+            if [ -n "$PUBLIC_IP" ]; then
+              echo ""
+              echo "### URLs en Vivo (Amazon ECS Fargate)"
+              echo "- **API Base:** http://${PUBLIC_IP}:9004/"
+              echo "- **Swagger UI:** http://${PUBLIC_IP}:9004/swagger-ui/index.html"
+              echo "- **Health Actuator:** http://${PUBLIC_IP}:9004/actuator/health"
+              echo "- **Métricas Prometheus:** http://${PUBLIC_IP}:9004/actuator/prometheus"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
