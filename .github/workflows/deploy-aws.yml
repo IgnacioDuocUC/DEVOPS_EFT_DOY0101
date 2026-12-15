@@ -31,13 +31,19 @@ jobs:
           DEPLOY_STATUS="Omitido (sin credenciales AWS configuradas)"
           PUBLIC_IP=""
 
+          # Sanear credenciales: evita fallos silenciosos por espacios/CR/LF en los secrets
+          AWS_ACCESS_KEY_ID="$(printf '%s' "${AWS_ACCESS_KEY_ID:-}" | tr -d '\r\n[:space:]')"
+          AWS_SECRET_ACCESS_KEY="$(printf '%s' "${AWS_SECRET_ACCESS_KEY:-}" | tr -d '\r\n[:space:]')"
+          AWS_SESSION_TOKEN="$(printf '%s' "${AWS_SESSION_TOKEN:-}" | tr -d '\r\n[:space:]')"
+          export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+
           AWS_DEFAULT_REGION="$(printf '%s' "${AWS_DEFAULT_REGION:-us-east-1}" | tr -d '\r\n[:space:]')"
           ECR_REPOSITORY="$(printf '%s' "${ECR_REPOSITORY:-}" | tr -d '\r\n[:space:]')"
           ECS_CLUSTER="$(printf '%s' "${ECS_CLUSTER:-}" | tr -d '\r\n[:space:]')"
           ECS_SERVICE="$(printf '%s' "${ECS_SERVICE:-}" | tr -d '\r\n[:space:]')"
 
           if [ -n "${AWS_ACCESS_KEY_ID:-}" ] && [ -n "${AWS_SECRET_ACCESS_KEY:-}" ]; then
-            if AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text 2>/dev/null); then
+            if AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text 2>/tmp/sts_err.txt); then
               if [ -n "${ECR_REPOSITORY:-}" ] && [ -n "${ECS_CLUSTER:-}" ] && [ -n "${ECS_SERVICE:-}" ]; then
                 aws ecr describe-repositories --repository-names "$ECR_REPOSITORY" --region "$AWS_DEFAULT_REGION" >/dev/null 2>&1 || \
                   aws ecr create-repository --repository-name "$ECR_REPOSITORY" --region "$AWS_DEFAULT_REGION" >/dev/null
@@ -65,7 +71,9 @@ jobs:
                   "MetricName=TestCoveragePercent,Dimensions=[{Name=Service,Value=ms-vehiculos}],Value=${COVERAGE_PCT:-0},Unit=Percent" \
                   "MetricName=PipelineErrors,Dimensions=[{Name=Service,Value=ms-vehiculos}],Value=0,Unit=Count" || true
             else
-              echo "::error::Credenciales AWS expiradas o inválidas (aws sts get-caller-identity falló). Inicia el Learner Lab y actualiza los secrets."
+              echo "--- Error real de AWS STS ---"
+              cat /tmp/sts_err.txt 2>/dev/null || true
+              echo "::error::Credenciales AWS rechazadas por AWS (ver error de STS arriba). Si dice ExpiredToken, inicia el Learner Lab y actualiza los secrets."
               exit 1
             fi
           else
