@@ -1,6 +1,6 @@
 # Evidencias EFT DOY0101 — Observabilidad, Seguridad y Despliegue
 
-Capturas tomadas automáticamente con **Playwright (Chromium)** el **2026-12-15** contra el servicio desplegado en **Amazon ECS Fargate** y contra las APIs reales de AWS.
+Capturas tomadas automáticamente con **Playwright (Chromium)** el **2026-12-15** contra el servicio desplegado en **Amazon ECS Fargate**.
 
 - **Servicio en vivo:** http://3.95.235.56:9004
 - **Repo:** https://github.com/IgnacioDuocUC/DEVOPS_EFT_DOY0101
@@ -27,25 +27,25 @@ Capturas tomadas automáticamente con **Playwright (Chromium)** el **2026-12-15*
 | `github-actions-run.png` | Run **Deploy AWS ECS (manual)** en verde (deploy rápido sin esperar scans) | IE3 / IE12 |
 | `github-workflows.png` | Historial de workflows del repo (pipeline CI/CD y deploy manual) | IE3 |
 
-## 3. Evidencia de AWS por API (`api-png/*.png` y `api/*.json`)
+## 3. Respuestas de AWS por API (`api/*.json`)
 
 Las capturas de la **consola web** de AWS no son utilizables en este Learner Lab: la organización de AWS Academy aplica un *deny* explícito en la SCP `p-wsjgkeqc` sobre las lecturas que usa la consola (`ecs:ListClusters`, `cloudwatch:GetDashboard`, `logs:DescribeLogGroups`, `logs:DescribeLogStreams`, `ecr:DescribeImages`). Ver `aws-console-bloqueado-por-scp/` como prueba del bloqueo.
 
-Las acciones que usa el **despliegue real** sí están permitidas, por lo que la evidencia se recolectó con llamadas firmadas SigV4 a las APIs de AWS y se renderizó como imágenes con el comando, cuenta, región y timestamp de cada consulta. Las respuestas crudas quedaron en `api/*.json` para verificación.
+Las acciones que usa el **despliegue real** sí están permitidas. Por eso la verificación de AWS se hizo con llamadas firmadas SigV4 a las APIs y las respuestas crudas quedaron guardadas en `api/*.json`, con el comando ejecutado, la cuenta, la región y el timestamp UTC de cada consulta:
 
-| Archivo | Qué evidencia | IE asociado |
-|---|---|---|
-| `api-png/evid-aws-identidad.png` | `sts get-caller-identity`: cuenta `205239892126` y rol `voclabs/user5009632=Ignacio_Olmos` | IE12 |
-| `api-png/evid-ecs-cluster.png` | Clúster `doy0101-cluster` **ACTIVE**, 1 tarea en ejecución, 1 servicio activo | IE12 |
-| `api-png/evid-ecs-service.png` | Servicio `ms-vehiculos-svc` **ACTIVE**, `desired=1 / running=1`, Fargate, rollout `COMPLETED` + últimos eventos | IE2 / IE12 |
-| `api-png/evid-ecs-task.png` | Tarea Fargate **RUNNING / HEALTHY**, CPU/memoria, ENI e IP privada, contenedores | IE12 |
-| `api-png/evid-ecr-imagenes.png` | Imágenes Docker publicadas por el pipeline (tag = SHA del commit) | IE12 |
-| `api-png/evid-cloudwatch-logs.png` | 29 eventos reales del log group `/ecs/ms-vehiculos` (arranque de Spring Boot, Hikari, Tomcat) | IE1 / IE12 |
-| `api-png/evid-cloudwatch-metricas.png` | Métrica `DOY0101/CICD · DeploymentDurationSeconds` publicada por el workflow (139 s, 230 s y 247 s de los despliegues) | IE3 / IE12 |
+| Archivo | Qué contiene |
+|---|---|
+| `api/aws-sts-identidad.json` | `sts get-caller-identity`: cuenta `205239892126` y rol `voclabs/user5009632=Ignacio_Olmos` |
+| `api/aws-ecs-describe-clusters.json` | Clúster `doy0101-cluster` **ACTIVE**, tarea en ejecución y servicios activos |
+| `api/aws-ecs-describe-services.json` | Servicio `ms-vehiculos-svc` **ACTIVE**, `desired=1 / running=1`, Fargate, eventos del servicio |
+| `api/aws-ecs-list-tasks.json` / `aws-ecs-describe-tasks.json` | Tarea Fargate **RUNNING / HEALTHY**, CPU/memoria, ENI e IP privada |
+| `api/aws-ecr-imagenes.json` | Imágenes Docker publicadas por el pipeline (tag = SHA del commit) |
+| `api/aws-logs-describe-streams.json` / `aws-logs-get-events.json` | Log group `/ecs/ms-vehiculos` y eventos reales del contenedor |
+| `api/aws-cloudwatch-metricas-cicd.json` | Métrica `DOY0101/CICD · DeploymentDurationSeconds` publicada por el workflow |
 
 ## 4. Sobre las imágenes heredadas (`ie1-*` … `ie8-*`)
 
-Esas imágenes venían del repositorio de referencia (`RottZen/DEVOPS_EV_02`) y correspondían a **otra cuenta y otro laboratorio**, por lo que fueron **eliminadas del repositorio** para no presentar evidencia ajena. Toda la evidencia de este despliegue es la de las secciones 1, 2 y 3.
+Esas imágenes venían del repositorio de referencia (`RottZen/DEVOPS_EV_02`) y correspondían a **otra cuenta y otro laboratorio**, por lo que fueron **eliminadas del repositorio** para no presentar evidencia ajena. Toda la evidencia de este despliegue es la de las secciones 1 y 2.
 
 ## 5. `aws-console-bloqueado-por-scp/`
 
