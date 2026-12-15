@@ -1,0 +1,141 @@
+﻿{
+    "evidence":  "aws-ecs-describe-tasks",
+    "command":  "aws ecs (target: AmazonEC2ContainerServiceV20141113.DescribeTasks) --region us-east-1  |  body: {\"cluster\":\"doy0101-cluster\",\"tasks\":[\"arn:aws:ecs:us-east-1:205239892126:task/doy0101-cluster/3385566d05a64aacb6ac60607009c921\"]}",
+    "account":  "205239892126",
+    "region":  "us-east-1",
+    "timestampUtc":  "2026-12-15T01:54:48Z",
+    "ok":  true,
+    "response":  {
+                     "failures":  [
+
+                                  ],
+                     "tasks":  [
+                                   {
+                                       "attachments":  [
+                                                           {
+                                                               "details":  [
+                                                                               {
+                                                                                   "name":  "subnetId",
+                                                                                   "value":  "subnet-0edfe6fefb3cd1e84"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "networkInterfaceId",
+                                                                                   "value":  "eni-0529534285dc2b4eb"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "macAddress",
+                                                                                   "value":  "0a:ff:c7:e2:2c:7d"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "privateDnsName",
+                                                                                   "value":  "ip-172-31-25-235.ec2.internal"
+                                                                               },
+                                                                               {
+                                                                                   "name":  "privateIPv4Address",
+                                                                                   "value":  "172.31.25.235"
+                                                                               }
+                                                                           ],
+                                                               "id":  "105e957e-cd09-43f2-a5d4-0bacd6b5d854",
+                                                               "status":  "ATTACHED",
+                                                               "type":  "ElasticNetworkInterface"
+                                                           }
+                                                       ],
+                                       "attributes":  [
+                                                          {
+                                                              "name":  "ecs.cpu-architecture",
+                                                              "value":  "x86_64"
+                                                          }
+                                                      ],
+                                       "availabilityZone":  "us-east-1c",
+                                       "clusterArn":  "arn:aws:ecs:us-east-1:205239892126:cluster/doy0101-cluster",
+                                       "connectivity":  "CONNECTED",
+                                       "connectivityAt":  1797299453.045,
+                                       "containers":  [
+                                                          {
+                                                              "containerArn":  "arn:aws:ecs:us-east-1:205239892126:container/doy0101-cluster/3385566d05a64aacb6ac60607009c921/2409fb0e-7893-4996-bf13-55d2b43385ed",
+                                                              "cpu":  "0",
+                                                              "healthStatus":  "HEALTHY",
+                                                              "image":  "205239892126.dkr.ecr.us-east-1.amazonaws.com/ms-vehiculos:69b49582000ac91a7bf88a7f83e1bd86613963fd",
+                                                              "imageDigest":  "sha256:3c9c3df085526b59a875a07fa9e2180ea4d3a37b9ab471518eb2b3d93b41edf0",
+                                                              "lastStatus":  "RUNNING",
+                                                              "name":  "ms-vehiculos",
+                                                              "networkBindings":  [
+
+                                                                                  ],
+                                                              "networkInterfaces":  [
+                                                                                        {
+                                                                                            "attachmentId":  "105e957e-cd09-43f2-a5d4-0bacd6b5d854",
+                                                                                            "privateIpv4Address":  "172.31.25.235"
+                                                                                        }
+                                                                                    ],
+                                                              "runtimeId":  "3385566d05a64aacb6ac60607009c921-2662076448",
+                                                              "taskArn":  "arn:aws:ecs:us-east-1:205239892126:task/doy0101-cluster/3385566d05a64aacb6ac60607009c921"
+                                                          },
+                                                          {
+                                                              "containerArn":  "arn:aws:ecs:us-east-1:205239892126:container/doy0101-cluster/3385566d05a64aacb6ac60607009c921/eba56169-b99d-426d-96af-44a91991ba75",
+                                                              "cpu":  "0",
+                                                              "healthStatus":  "HEALTHY",
+                                                              "image":  "public.ecr.aws/docker/library/mysql:8.0",
+                                                              "imageDigest":  "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+                                                              "lastStatus":  "RUNNING",
+                                                              "name":  "mysql-db",
+                                                              "networkBindings":  [
+
+                                                                                  ],
+                                                              "networkInterfaces":  [
+                                                                                        {
+                                                                                            "attachmentId":  "105e957e-cd09-43f2-a5d4-0bacd6b5d854",
+                                                                                            "privateIpv4Address":  "172.31.25.235"
+                                                                                        }
+                                                                                    ],
+                                                              "runtimeId":  "3385566d05a64aacb6ac60607009c921-1585596282",
+                                                              "taskArn":  "arn:aws:ecs:us-east-1:205239892126:task/doy0101-cluster/3385566d05a64aacb6ac60607009c921"
+                                                          }
+                                                      ],
+                                       "cpu":  "1024",
+                                       "createdAt":  1797299449.184,
+                                       "desiredStatus":  "RUNNING",
+                                       "enableExecuteCommand":  false,
+                                       "ephemeralStorage":  {
+                                                                "sizeInGiB":  20
+                                                            },
+                                       "fargateEphemeralStorage":  {
+                                                                       "sizeInGiB":  20
+                                                                   },
+                                       "group":  "service:ms-vehiculos-svc",
+                                       "healthStatus":  "HEALTHY",
+                                       "lastStatus":  "RUNNING",
+                                       "launchType":  "FARGATE",
+                                       "memory":  "2048",
+                                       "overrides":  {
+                                                         "containerOverrides":  [
+                                                                                    {
+                                                                                        "name":  "mysql-db"
+                                                                                    },
+                                                                                    {
+                                                                                        "name":  "ms-vehiculos"
+                                                                                    }
+                                                                                ],
+                                                         "inferenceAcceleratorOverrides":  [
+
+                                                                                           ]
+                                                     },
+                                       "platformFamily":  "Linux",
+                                       "platformVersion":  "1.4.0",
+                                       "provisionedCpu":  "1024",
+                                       "provisionedMemory":  "2048",
+                                       "pullStartedAt":  1797299461.801,
+                                       "pullStoppedAt":  1797299479.566,
+                                       "startedAt":  1797299500.55,
+                                       "startedBy":  "ecs-svc/0732594154113448134",
+                                       "tags":  [
+
+                                                ],
+                                       "taskArn":  "arn:aws:ecs:us-east-1:205239892126:task/doy0101-cluster/3385566d05a64aacb6ac60607009c921",
+                                       "taskComputeId":  "df4bd52ea13248c899e850bb054eceb1",
+                                       "taskDefinitionArn":  "arn:aws:ecs:us-east-1:205239892126:task-definition/ms-vehiculos:2",
+                                       "version":  4
+                                   }
+                               ]
+                 }
+}

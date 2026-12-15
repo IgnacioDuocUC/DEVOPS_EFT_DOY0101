@@ -1,0 +1,52 @@
+﻿{
+    "evidence":  "aws-logs-describe-streams",
+    "command":  "aws logs (target: Logs_20140328.DescribeLogStreams) --region us-east-1  |  body: {\"logGroupName\":\"/ecs/ms-vehiculos\",\"orderBy\":\"LastEventTime\",\"descending\":true,\"limit\":5}",
+    "account":  "205239892126",
+    "region":  "us-east-1",
+    "timestampUtc":  "2026-12-15T01:54:49Z",
+    "ok":  true,
+    "response":  {
+                     "logStreams":  [
+                                        {
+                                            "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:ecs/ms-vehiculos/3385566d05a64aacb6ac60607009c921",
+                                            "creationTime":  1797299460810,
+                                            "firstEventTimestamp":  1797299504725,
+                                            "lastEventTimestamp":  1797299504733,
+                                            "lastIngestionTime":  1797299505491,
+                                            "logStreamName":  "ecs/ms-vehiculos/3385566d05a64aacb6ac60607009c921",
+                                            "storedBytes":  0,
+                                            "uploadSequenceToken":  "49039859696729262976489449863422486260259264704496971543"
+                                        },
+                                        {
+                                            "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:mysql/mysql-db/3385566d05a64aacb6ac60607009c921",
+                                            "creationTime":  1797299460823,
+                                            "firstEventTimestamp":  1797299480010,
+                                            "lastEventTimestamp":  1797299482794,
+                                            "lastIngestionTime":  1797299484934,
+                                            "logStreamName":  "mysql/mysql-db/3385566d05a64aacb6ac60607009c921",
+                                            "storedBytes":  0,
+                                            "uploadSequenceToken":  "49039859696729235651549540512906887816096439469276049358"
+                                        },
+                                        {
+                                            "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:ecs/ms-vehiculos/d44d3a7e066a40dfa8812eebf2701730",
+                                            "creationTime":  1797297687921,
+                                            "firstEventTimestamp":  1797297730217,
+                                            "lastEventTimestamp":  1797297756493,
+                                            "lastIngestionTime":  1797297761061,
+                                            "logStreamName":  "ecs/ms-vehiculos/d44d3a7e066a40dfa8812eebf2701730",
+                                            "storedBytes":  0,
+                                            "uploadSequenceToken":  "49039859696726944231296762782626317822004185520262262569"
+                                        },
+                                        {
+                                            "arn":  "arn:aws:logs:us-east-1:205239892126:log-group:/ecs/ms-vehiculos:log-stream:mysql/mysql-db/d44d3a7e066a40dfa8812eebf2701730",
+                                            "creationTime":  1797297687927,
+                                            "firstEventTimestamp":  1797297705526,
+                                            "lastEventTimestamp":  1797297708422,
+                                            "lastIngestionTime":  1797297710446,
+                                            "logStreamName":  "mysql/mysql-db/d44d3a7e066a40dfa8812eebf2701730",
+                                            "storedBytes":  0,
+                                            "uploadSequenceToken":  "49039859696726876952421756129109411080221153098323111776"
+                                        }
+                                    ]
+                 }
+}
