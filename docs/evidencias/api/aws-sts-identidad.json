@@ -1,9 +1,0 @@
-﻿{
-    "evidence":  "aws-sts-identidad",
-    "command":  "aws sts (query) --region us-east-1  |  Action=GetCallerIdentity\u0026Version=2011-06-15",
-    "account":  null,
-    "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:59:03Z",
-    "ok":  true,
-    "response":  "\u003cGetCallerIdentityResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"\u003e\n  \u003cGetCallerIdentityResult\u003e\n    \u003cArn\u003earn:aws:sts::205239892126:assumed-role/voclabs/user5009632=Ignacio_Olmos\u003c/Arn\u003e\n    \u003cUserId\u003eAROAS7SKAHCPJ4JSVA4WX:user5009632=Ignacio_Olmos\u003c/UserId\u003e\n    \u003cAccount\u003e205239892126\u003c/Account\u003e\n  \u003c/GetCallerIdentityResult\u003e\n  \u003cResponseMetadata\u003e\n    \u003cRequestId\u003e50730022-46a3-4f55-bcfa-6a28cf856aea\u003c/RequestId\u003e\n  \u003c/ResponseMetadata\u003e\n\u003c/GetCallerIdentityResponse\u003e\n"
-}

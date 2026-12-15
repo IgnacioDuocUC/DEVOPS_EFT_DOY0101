@@ -1,9 +1,0 @@
-﻿{
-    "evidence":  "aws-cloudwatch-metricas-cicd",
-    "command":  "aws monitoring (query) --region us-east-1  |  Action=GetMetricStatistics\u0026Version=2010-08-01\u0026Namespace=DOY0101%2FCICD\u0026MetricName=DeploymentDurationSeconds\u0026StartTime=2026-12-14T19%3A59%3A08Z\u0026EndTime=2026-12-15T01%3A59%3A08Z\u0026Period=300\u0026Statistics.member.1=Maximum\u0026Dimensions.member.1.Name=Service\u0026Dimensions.member.1.Value=ms-vehiculos",
-    "account":  "205239892126",
-    "region":  "us-east-1",
-    "timestampUtc":  "2026-12-15T01:59:09Z",
-    "ok":  true,
-    "response":  "\u003cGetMetricStatisticsResponse xmlns=\"http://monitoring.amazonaws.com/doc/2010-08-01/\"\u003e\n  \u003cGetMetricStatisticsResult\u003e\n    \u003cDatapoints\u003e\n      \u003cmember\u003e\n        \u003cUnit\u003eSeconds\u003c/Unit\u003e\n        \u003cMaximum\u003e139.0\u003c/Maximum\u003e\n        \u003cTimestamp\u003e2026-12-15T01:19:00Z\u003c/Timestamp\u003e\n      \u003c/member\u003e\n      \u003cmember\u003e\n        \u003cUnit\u003eSeconds\u003c/Unit\u003e\n        \u003cMaximum\u003e230.0\u003c/Maximum\u003e\n        \u003cTimestamp\u003e2026-12-15T01:49:00Z\u003c/Timestamp\u003e\n      \u003c/member\u003e\n      \u003cmember\u003e\n        \u003cUnit\u003eSeconds\u003c/Unit\u003e\n        \u003cMaximum\u003e247.0\u003c/Maximum\u003e\n        \u003cTimestamp\u003e2026-12-15T01:54:00Z\u003c/Timestamp\u003e\n      \u003c/member\u003e\n    \u003c/Datapoints\u003e\n    \u003cLabel\u003eDeploymentDurationSeconds\u003c/Label\u003e\n  \u003c/GetMetricStatisticsResult\u003e\n  \u003cResponseMetadata\u003e\n    \u003cRequestId\u003e7dfbb7c7-3f25-4aa7-a543-3439802bc939\u003c/RequestId\u003e\n  \u003c/ResponseMetadata\u003e\n\u003c/GetMetricStatisticsResponse\u003e\n"
-}
