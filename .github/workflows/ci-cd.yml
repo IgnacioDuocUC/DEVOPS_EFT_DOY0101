@@ -5,6 +5,7 @@ on:
     branches: [ main, develop ]
   pull_request:
     branches: [ main, develop ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -281,8 +282,8 @@ jobs:
   # ========================================================
   deploy-cloud:
     name: Despliegue Orquestado y Métricas CI/CD
-    needs: [unit-tests, docker-build-and-scan]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: [unit-tests, compliance-audit, security-scan]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
 
     steps:
